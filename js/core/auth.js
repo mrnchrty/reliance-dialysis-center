@@ -33,8 +33,9 @@ export function safeRedirectTarget(candidate, allowedRole) {
 
 export async function loadRoleContext() {
   const client = await getSupabase();
+  const session = await getSession();
+  if (!session) return null;
   const user = await getUser();
-  if (!user) return null;
 
   const [staffResult, patientResult] = await Promise.all([
     client.from('staff').select('staff_id,user_id,email,full_name,position,role,contact_number,account_status,permissions,last_login_at')

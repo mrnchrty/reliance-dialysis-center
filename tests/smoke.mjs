@@ -115,6 +115,7 @@ assert(!/auth-otp/.test(read('css/auth.css')), 'One-time PIN login styles must b
 
 const authCore = read('js/core/auth.js');
 assert(authCore.includes("patient: '/patient'") && authCore.includes("staff: '/staff'") && authCore.includes("super_admin: '/super-admin'"), 'Role redirects must use canonical Vercel paths without trailing slashes');
+assert(authCore.includes('const session = await getSession();\n  if (!session) return null;\n  const user = await getUser();'), 'Role resolution must treat a missing session as logged out, not an auth error');
 assert(authCore.includes("confirmationUrl.searchParams.set('redirect', safeRedirectTarget(redirectTo, 'patient'))") && authCore.includes('emailRedirectTo: confirmationUrl.toString()'), 'Signup confirmation must safely return to the patient dashboard');
 assert(authCore.includes("redirectTo = PANEL_PATHS.patient"), 'Signup confirmation must default to the patient dashboard');
 const patientPanel = read('js/patient/panel.js');
