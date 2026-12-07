@@ -28,6 +28,7 @@ function walk(dir, out = []) {
   return out;
 }
 
+const localServerFiles = process.env.VERCEL === '1' ? [] : ['server.mjs'];
 const requiredFiles = [
   'index.html',
   'public/index.html', 'public/auth.html', 'patient/index.html', 'staff/index.html', 'super-admin/index.html',
@@ -38,7 +39,7 @@ const requiredFiles = [
   'js/core/documents.js', 'js/core/chatbot.js', 'js/core/layout.js',
   'js/public/landing.js', 'js/public/auth.js', 'js/patient/panel.js', 'js/staff/panel.js', 'js/super-admin/panel.js',
   'js/vendor/supabase.esm.js', 'js/vendor/SUPABASE-LICENSE.txt',
-  'api/config.js', 'server.mjs', 'vercel.json', '.vercelignore', '.env.example', 'README.md',
+  'api/config.js', ...localServerFiles, 'vercel.json', '.vercelignore', '.env.example', 'README.md',
   'sql/01_schema.sql', 'sql/02_constraints.sql', 'sql/03_rls.sql', 'sql/04a_config_capacity.sql',
   'sql/04b_appointments.sql', 'sql/04c_documents_sessions.sql', 'sql/04d_admin_analytics.sql', 'sql/05_storage.sql',
   'supabase/functions/admin-accounts/index.ts'
@@ -123,7 +124,7 @@ assert(!patientPanel.includes('patientMedicalComplete'), 'The profile gate must 
 
 const jsFiles = [
   ...walk('js').filter((f) => f.endsWith('.js')),
-  'api/config.js', 'api/chat.js', 'server.mjs', 'tests/smoke.mjs'
+  'api/config.js', 'api/chat.js', ...localServerFiles, 'tests/smoke.mjs'
 ];
 for (const file of jsFiles) {
   try {
