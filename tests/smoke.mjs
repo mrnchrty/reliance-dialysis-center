@@ -38,7 +38,7 @@ const requiredFiles = [
   'js/core/documents.js', 'js/core/chatbot.js', 'js/core/layout.js',
   'js/public/landing.js', 'js/public/auth.js', 'js/patient/panel.js', 'js/staff/panel.js', 'js/super-admin/panel.js',
   'js/vendor/supabase.esm.js', 'js/vendor/SUPABASE-LICENSE.txt',
-  'api/config.js', 'server.mjs', 'vercel.json', '.env.example', 'README.md',
+  'api/config.js', 'server.mjs', 'vercel.json', '.vercelignore', '.env.example', 'README.md',
   'sql/01_schema.sql', 'sql/02_constraints.sql', 'sql/03_rls.sql', 'sql/04a_config_capacity.sql',
   'sql/04b_appointments.sql', 'sql/04c_documents_sessions.sql', 'sql/04d_admin_analytics.sql', 'sql/05_storage.sql',
   'supabase/functions/admin-accounts/index.ts'
@@ -62,6 +62,7 @@ assert(STRINGS.en['landing.booking_intro'].includes('not confirmed'), 'Landing m
 
 const vercelConfig = JSON.parse(read('vercel.json'));
 assert(vercelConfig.outputDirectory === '.', 'Vercel output directory must include root-level static assets');
+assert(read('.vercelignore').split(/\r?\n/).includes('server.mjs'), 'The local preview server must not be deployed as the Vercel root entrypoint');
 
 const frontendFiles = [
   ...walk('public').filter((f) => /\.(html|js|css)$/.test(f)),

@@ -60,6 +60,8 @@ Never put the service-role key in Vercel frontend environment variables or in br
    the Vercel Root Directory or Output Directory to `public/`: doing so serves
    the landing page without its shared assets. The root `index.html` redirects
    visitors to `/public`.
+   The local preview server (`server.mjs`) is excluded from Vercel by
+   `.vercelignore`; Vercel serves the static files and `api/` functions directly.
 3. Add environment variables:
 
    - `SUPABASE_URL`
